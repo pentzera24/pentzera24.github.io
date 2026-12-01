@@ -5,28 +5,50 @@ const color = c => COLORS[c] || OTHER;
 
 const width = 1000, height = 800, pad = 60;
 
+const PERIODS = [
+  { key: "all", label: "All years" },
+  { key: 1840,  label: "1837–49" },
+  { key: 1850,  label: "1850s" },
+  { key: 1860,  label: "1860s" },
+  { key: 1870,  label: "1870s" },
+  { key: 1880,  label: "1880s" },
+  { key: 1890,  label: "1890–1901" }
+];
+
 // ---------- Load the data ----------
 Promise.all([
   d3.json("data/publishers.json"),
   d3.json("data/moves_by_decade.json")
 ]).then(([publishers, moves]) => {
   d3.select("#status").remove();
-
-  // Combine all decades into one arrow per publisher pair
-  const linkMap = new Map();
-  moves.forEach(m => {
-    const key = m.source + "→" + m.target;
-    if (!linkMap.has(key)) linkMap.set(key, { source: m.source, target: m.target, count: 0 });
-    linkMap.get(key).count += m.F + m.M + m.U;
-  });
   const byId = new Map(publishers.map(d => [d.id, d]));
-  const links = [...linkMap.values()]
-    .filter(l => l.count >= 3)                       // only connections of 3+ authors
-    .map(l => ({ ...l, source: byId.get(l.source), target: byId.get(l.target) }));
+  const fmt = d3.format(",");
 
-  // Each publisher's neighbors (for highlighting on hover)
-  const neighbors = new Map(publishers.map(d => [d, new Set()]));
-  links.forEach(l => { neighbors.get(l.source).add(l.target); neighbors.get(l.target).add(l.source); });
+  // Author traffic for each publisher in each decade (among publishers shown)
+  publishers.forEach(d => {
+    d.traffic = {};
+    PERIODS.slice(1).forEach(p => d.traffic[p.key] = { in: 0, out: 0 });
+  });
+  moves.forEach(m => {
+    const n = m.F + m.M + m.U;
+    byId.get(m.source).traffic[m.decade].out += n;
+    byId.get(m.target).traffic[m.decade].in += n;
+  });
+  const traf = (d, key) => d.traffic[key].in + d.traffic[key].out;
+
+  // The arrows for each period (all years: 3+ authors; single decade: 2+ authors)
+  function linksFor(key) {
+    const map = new Map();
+    moves.forEach(m => {
+      if (key !== "all" && m.decade !== key) return;
+      const id = m.source + "→" + m.target;
+      if (!map.has(id)) map.set(id, { id, source: byId.get(m.source), target: byId.get(m.target), count: 0 });
+      map.get(id).count += m.F + m.M + m.U;
+    });
+    return [...map.values()].filter(l => l.count >= (key === "all" ? 3 : 2));
+  }
+  const linksByPeriod = new Map(PERIODS.map(p => [p.key, linksFor(p.key)]));
+  const movesInPeriod = key => d3.sum(moves.filter(m => key === "all" || m.decade === key), m => m.F + m.M + m.U);
 
   // Spread out the crowded center (pushes inner dots outward, keeps the overall shape)
   const cx = d3.mean(publishers, d => d.x), cy = d3.mean(publishers, d => d.y);
@@ -46,7 +68,15 @@ Promise.all([
     d.x = d.homeX; d.y = d.homeY;
   });
 
-  const r = d3.scaleSqrt().domain([0, d3.max(publishers, d => d.total)]).range([3, 24]);
+  // Circle size: all years = total traffic; a decade = that decade's traffic
+  const rAll = d3.scaleSqrt().domain([0, d3.max(publishers, d => d.total)]).range([3, 24]);
+  const rDec = d3.scaleSqrt()
+    .domain([0, d3.max(publishers, d => d3.max(PERIODS.slice(1), p => traf(d, p.key)))])
+    .range([3, 24]);
+
+  let current = "all";
+  const radius = d => current === "all" ? rAll(d.total) : rDec(traf(d, current));
+  const isActive = d => current === "all" || d.decades.includes(current);
 
   // ---------- Drawing area ----------
   const svg = d3.select("#network").append("svg").attr("viewBox", [0, 0, width, height]);
@@ -58,26 +88,22 @@ Promise.all([
     .attr("markerUnits", "userSpaceOnUse").attr("orient", "auto")
     .append("path").attr("d", "M0,-4L8,0L0,4").attr("fill", "#6b5a4e");
 
-  const link = svg.append("g").selectAll("path").data(links).join("path")
-    .attr("class", "link")
-    .attr("stroke-width", d => Math.sqrt(d.count) * 0.45);
+  const linkG = svg.append("g"), nodeG = svg.append("g"), labelG = svg.append("g");
+  let link = linkG.selectAll("path");
+  let label = labelG.selectAll("text");
+  let neighbors = new Map();
 
-  const node = svg.append("g").selectAll("circle").data(publishers).join("circle")
+  const node = nodeG.selectAll("circle").data(publishers).join("circle")
     .attr("class", "node")
-    .attr("r", d => r(d.total))
+    .attr("r", radius)
     .attr("fill", d => color(d.community));
-
-  const top15 = new Set([...publishers].sort((a, b) => b.total - a.total).slice(0, 15));
-  const label = svg.append("g").selectAll("text").data(publishers.filter(d => top15.has(d))).join("text")
-    .attr("class", "label")
-    .text(d => d.id);
 
   // ---------- Physics: magnets and rubber bands ----------
   const sim = d3.forceSimulation(publishers)
     .force("x", d3.forceX(d => d.homeX).strength(0.08))      // pull back toward saved spot
     .force("y", d3.forceY(d => d.homeY).strength(0.08))
     .force("charge", d3.forceManyBody().strength(-70))        // nodes push apart
-    .force("collide", d3.forceCollide(d => r(d.total) + 6))   // no overlapping circles
+    .force("collide", d3.forceCollide(d => radius(d) + 6))    // no overlapping circles
     .on("tick", ticked);
 
   node.call(d3.drag()
@@ -90,7 +116,7 @@ Promise.all([
     const mx = (sx + tx) / 2 - (ty - sy) * 0.15;   // bend the line so A→B and B→A don't overlap
     const my = (sy + ty) / 2 + (tx - sx) * 0.15;
     const len = Math.hypot(tx - mx, ty - my) || 1;
-    const back = r(d.target.total) + 2;             // stop the arrow at the circle's edge
+    const back = radius(d.target) + 2;              // stop the arrow at the circle's edge
     const ex = tx - (tx - mx) / len * back;
     const ey = ty - (ty - my) / len * back;
     return `M${sx},${sy} Q${mx},${my} ${ex},${ey}`;
@@ -98,26 +124,60 @@ Promise.all([
 
   function ticked() {
     publishers.forEach(d => {                       // keep every dot inside the frame
-      const m = r(d.total) + 4;
+      const m = radius(d) + 4;
       d.x = Math.max(m, Math.min(width - m, d.x));
       d.y = Math.max(m + 14, Math.min(height - m, d.y));
     });
     link.attr("d", linkPath);
     node.attr("cx", d => d.x).attr("cy", d => d.y);
-    label.attr("x", d => d.x).attr("y", d => d.y - r(d.total) - 4);
+    label.attr("x", d => d.x).attr("y", d => d.y - radius(d) - 4);
+  }
+
+  // ---------- Switch decades ----------
+  function update(key) {
+    current = key;
+    const L = linksByPeriod.get(key);
+
+    link = linkG.selectAll("path").data(L, d => d.id).join(
+        enter => enter.append("path").attr("class", "link").attr("opacity", 0)
+                      .call(e => e.transition().duration(600).attr("opacity", 1)),
+        upd => upd,
+        exit => exit.transition().duration(400).attr("opacity", 0).remove())
+      .attr("stroke-width", d => Math.sqrt(d.count) * (key === "all" ? 0.45 : 0.7));
+
+    neighbors = new Map(publishers.map(d => [d, new Set()]));
+    L.forEach(l => { neighbors.get(l.source).add(l.target); neighbors.get(l.target).add(l.source); });
+
+    node.classed("inactive", d => !isActive(d))
+      .transition().duration(600).attr("r", radius);
+
+    const top = publishers.filter(isActive).sort((a, b) => radius(b) - radius(a)).slice(0, 15);
+    label = labelG.selectAll("text").data(top, d => d.id).join("text")
+      .attr("class", "label").text(d => d.id);
+
+    sim.force("collide").radius(d => radius(d) + 6);
+    sim.alpha(0.3).restart();
+    ticked();
+
+    const p = PERIODS.find(p => p.key === key);
+    d3.select("#decade-caption").html(
+      `<strong>${p.label}</strong> · ${publishers.filter(isActive).length} publishers active · ` +
+      `${fmt(movesInPeriod(key))} author moves shown`);
   }
 
   // ---------- Hover details ----------
   const tip = d3.select("body").append("div").attr("class", "tooltip");
 
   node.on("mouseover", (event, d) => {
-      const role = d.net < 0 ? " (launchpad)" : d.net > 0 ? " (destination)" : "";
+      const t = current === "all" ? { in: d.in, out: d.out } : d.traffic[current];
+      const net = t.in - t.out;
+      const role = net < 0 ? " (launchpad)" : net > 0 ? " (destination)" : "";
+      const p = PERIODS.find(p => p.key === current);
       tip.style("opacity", 1).html(
         `<strong>${d.id}</strong><br>` +
-        `${d.location} · ${d.first_year}–${d.last_year}<br>` +
-        `Community ${d.community}<br>` +
-        `Authors left: ${d.out} · arrived: ${d.in}<br>` +
-        `Net: ${d.net > 0 ? "+" : ""}${d.net}${role}`);
+        `${d.location} · ${d.first_year}–${d.last_year} · Community ${d.community}<br>` +
+        `<em>${p.label}:</em> authors left ${t.out} · arrived ${t.in}<br>` +
+        `Net: ${net > 0 ? "+" : ""}${net}${role}`);
       link.classed("faded", l => l.source !== d && l.target !== d)
           .classed("outgoing", l => l.source === d)
           .classed("incoming", l => l.target === d)
@@ -131,6 +191,39 @@ Promise.all([
       node.classed("faded", false);
     });
 
+  // ---------- Timeline controls ----------
+  const slider = d3.select("#decade-slider")
+    .attr("min", 0).attr("max", PERIODS.length - 1).attr("step", 1);
+  const labels = d3.select("#decade-labels").selectAll("span").data(PERIODS).join("span")
+    .text(p => p.label)
+    .on("click", (e, p) => { stopPlay(); setIndex(PERIODS.indexOf(p)); });
+
+  function setIndex(i) {
+    slider.property("value", i);
+    labels.classed("current", (p, j) => j === i);
+    update(PERIODS[i].key);
+  }
+  slider.on("input", function () { stopPlay(); setIndex(+this.value); });
+
+  let timer = null;
+  const playBtn = d3.select("#play").on("click", () => timer ? stopPlay() : startPlay());
+  function startPlay() {
+    let i = +slider.property("value");
+    if (i >= PERIODS.length - 1) i = 0;
+    playBtn.text("❚❚ Pause");
+    setIndex(++i);
+    timer = setInterval(() => {
+      if (++i >= PERIODS.length) return stopPlay();
+      setIndex(i);
+    }, 3000);
+  }
+  function stopPlay() {
+    clearInterval(timer); timer = null;
+    playBtn.text("▶ Play the decades");
+  }
+
+  setIndex(0);
+
   // ---------- Legend ----------
   const legend = d3.select("#legend");
   const shown = [...new Set(publishers.map(d => Math.min(d.community, 5)))].sort();
@@ -140,7 +233,8 @@ Promise.all([
       (c < 5 ? `Community ${c}` : "Smaller communities"));
   });
   legend.append("span").attr("class", "legend-note").html(
-    "Circle size = author traffic · Hover a publisher: solid lines = authors leaving, dashed = authors arriving · Drag to move");
+    "Circle size = author traffic in the selected period · Hover a publisher: solid lines = authors leaving, " +
+    "dashed = authors arriving · Drag to move · Faded circles were not active that decade");
 
 }).catch(err => {
   d3.select("#status").text("Could not load data: " + err);

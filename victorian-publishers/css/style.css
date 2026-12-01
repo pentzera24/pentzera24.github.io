@@ -123,3 +123,37 @@ h2 { font-family: "IM Fell English", serif; font-weight: 400; }
 .legend-item { display: inline-flex; align-items: center; gap: 0.4rem; }
 .swatch { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
 .legend-note { flex-basis: 100%; text-align: center; font-style: italic; color: var(--ink-soft); }
+
+/* ---------- Timeline ---------- */
+#timeline {
+  position: sticky;          /* stays at the bottom of the screen while scrolling */
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1.25rem;
+  align-items: center;
+  background: rgba(241, 230, 207, 0.95);
+  border-top: 1px solid var(--rule);
+  padding: 0.75rem 1rem;
+  margin-top: 0.5rem;
+}
+#play {
+  grid-row: 1 / span 2;
+  font-family: "IM Fell English", serif;
+  font-size: 1rem;
+  background: var(--c2);
+  color: #fbf6ea;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+#play:hover { background: #553272; }
+#decade-slider { width: 100%; accent-color: var(--c2); cursor: pointer; }
+#decade-labels { display: flex; justify-content: space-between; font-size: 0.95rem; }
+#decade-labels span { cursor: pointer; color: var(--ink-soft); }
+#decade-labels span.current { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--c2); }
+#decade-caption { text-align: center; margin: 0.6rem 0 0; font-style: italic; }
+
+.node.inactive { opacity: 0.08; pointer-events: none; }
