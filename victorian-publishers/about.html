@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · Plot Twist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-title">Plot Twist</h1>
+    <p class="site-subtitle">Mapping Victorian Author Migration Between Publishers, 1837–1901</p>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="method.html">Method &amp; Code</a>
+    </nav>
+  </header>
+
+  <main class="prose">
+
+    <!-- ===== 1. The question ===== -->
+    <section id="question">
+      <h2>The Question</h2>
+      <p class="dropcap">
+        Victorian novelists did not stay with one publisher for life. Over the course of a career, many moved
+        from firm to firm. This project asks: <strong>which Victorian publishers acted as “launchpads,”
+        places where authors began and then left, and which acted as “destinations,” places authors
+        moved to? What do those paths reveal about how literary careers were built between 1837 and 1901?</strong>
+      </p>
+      <div class="your-words">
+        <span class="your-words-label">✍ Your words</span>
+        Why does this question matter? Introduce the historical context and the scholarship you are in
+        conversation with (e.g., Bassett, Sutherland, Griest, Tuchman).
+      </div>
+    </section>
+
+    <p class="divider">❦</p>
+
+    <!-- ===== 2. How to read the network ===== -->
+    <section id="how-to-read">
+      <h2>How to Read the Network</h2>
+      <ul class="guide">
+        <li><strong>Each circle is a publisher.</strong> Larger circles had more author traffic (authors arriving plus authors leaving).</li>
+        <li><strong>Each line is a movement of authors</strong> from one publisher to another. Thicker lines mean more authors made that move.</li>
+        <li><strong>Colors show communities:</strong> groups of publishers that exchanged authors mostly with each other.</li>
+        <li><strong>Closeness means connection, not geography.</strong> Publishers sit near each other when many authors moved between them.</li>
+        <li><strong>Hover over a publisher</strong> to see its numbers and highlight its connections: solid lines show authors leaving; dashed lines show authors arriving.</li>
+        <li><strong>Use the timeline</strong> to step through the decades, or press <em>Play</em>. Faded circles were not active in that decade.</li>
+        <li><strong>Moving dots</strong> show authors changing publishers (● women, ○ men, • unknown). The dots illustrate the <em>proportions</em> of real moves in each decade; each dot is not a specific author.</li>
+      </ul>
+    </section>
+
+    <p class="divider">❦</p>
+
+    <!-- ===== 3. The data ===== -->
+    <section id="data">
+      <h2>The Data</h2>
+      <p>
+        This project uses <em>At the Circulating Library: A Database of Victorian Fiction, 1837–1901</em>,
+        a bibliographical and biographical database created by Troy J. Bassett (Purdue University Fort Wayne)
+        and hosted by the Victorian Research Web. I used snapshot version 14.0 (August 2, 2026), which contains
+        <strong>27,869 titles</strong> and <strong>6,842 authors</strong>.
+      </p>
+      <p>
+        Each title records its author, number of volumes, publisher, publisher’s location, and year of
+        publication. Each author record includes name, alternate names (pseudonyms, maiden names, and titles),
+        birth and death years, and gender (female, male, or unknown).
+      </p>
+    </section>
+
+    <p class="divider">❦</p>
+
+    <!-- ===== 4. Data biography ===== -->
+    <section id="data-biography">
+      <h2>Data Biography</h2>
+
+      <h3>Who made it, and how</h3>
+      <p>
+        The database was built primarily from <em>The English Catalogue of Books</em>, a nineteenth-century trade
+        catalogue compiled from publishers’ own listings in the <em>Publishers’ Circular</em>. The database
+        therefore records what publishers reported to the trade, and it inherits the catalogue’s gaps and errors.
+      </p>
+
+      <h3>What it includes and excludes</h3>
+      <ul>
+        <li><strong>First British editions of fiction</strong>, generally at least 90 pages long. Reprints are not included, so a “move” here means where an author’s <em>new</em> book first appeared.</li>
+        <li><strong>Children’s literature and foreign-language fiction are excluded.</strong> Religious publishers such as the Religious Tract Society (R. T. S.) and the Society for Promoting Christian Knowledge (S. P. C. K.) appear only through their adult fiction.</li>
+        <li><strong>Coverage is uneven over time.</strong> The snapshot includes all fiction titles from <em>English Catalogue</em> volumes 2–4 (1863–1889). Coverage of 1837–1862 and 1890–1901 is likely less complete, especially for one-volume novels. Results for the 1860s–1880s are the most reliable.</li>
+        <li><strong>Anonymity.</strong> Many Victorian novels were published anonymously. 1,048 titles are attributed to a single catch-all “Anonymous” author, which I excluded from the movement analysis because it combines many different writers. 179 authors are identified only as “by the author of” an earlier book; I kept these, since each likely represents one unnamed writer.</li>
+        <li><strong>Gender</strong> is recorded as female (2,845 authors), male (3,190), or unknown (807).</li>
+      </ul>
+
+      <div class="your-words">
+        <span class="your-words-label">✍ Your words</span>
+        What questions can this dataset <em>not</em> answer? Whose stories does it leave out or flatten? Reflect on
+        what it means to study authors’ careers through trade catalogue records (see D’Ignazio and Klein).
+      </div>
+    </section>
+
+    <p class="divider">❦</p>
+
+    <!-- ===== 5. How I processed it ===== -->
+    <section id="processing">
+      <h2>How I Processed It</h2>
+      <ol>
+        <li><strong>Loading and merging.</strong> Titles and authors were merged on author ID; all 27,869 titles matched an author. Eighty titles containing quotation marks required a fix to load correctly; no rows were lost.</li>
+        <li><strong>Date range.</strong> 398 titles dated outside 1837–1901 were removed (clustered in 1835–36 and 1902, likely because the <em>English Catalogue</em>’s volumes begin in 1835 and run past 1901), along with one title missing a publisher. <strong>27,470 titles remained.</strong></li>
+        <li><strong>Publisher names.</strong> The database editor had already standardized most publisher names (e.g., “Bentley”). A near-duplicate check flagged about 20 similar names; I merged 6 pairs judged to be spelling errors or renamings of the same firm, leaving <strong>850 publishers</strong>.</li>
+        <li><strong>Building the moves.</strong> For each author (excluding “Anonymous”), I sorted their titles by year and counted a move whenever their next title appeared with a different publisher: <strong>10,981 moves by 2,593 authors</strong>.</li>
+        <li><strong>Building the network.</strong> Publishers became nodes and moves became directed, weighted connections: 689 publishers and 5,355 connections in the full network.</li>
+      </ol>
+
+      <h3>Limits I tested</h3>
+      <ul>
+        <li><strong>Uncertain order.</strong> 29.7% of moves occur between two titles published in the same year, so their direction is uncertain. Rankings were re-checked without these moves; the overall ordering was moderately stable (rank correlation 0.56), and claims focus on firms stable in both versions.</li>
+        <li><strong>Timing.</strong> Firms that closed before 1901 can only lose authors, and firms founded late mostly gain them, because the data ends in 1901 (correlation with a firm’s first year: r = 0.52). For this reason the timeline compares publishers decade by decade.</li>
+        <li><strong>Business takeovers.</strong> Some “moves” reflect firms changing hands rather than author choices, e.g., Henry Colburn → Hurst and Blackett (17 moves) and Bentley → Macmillan (14 moves).</li>
+        <li><strong>Authors who never moved.</strong> 51.1% of authors published only one title in the database and so cannot appear as moves.</li>
+      </ul>
+    </section>
+
+    <p class="divider">❦</p>
+
+    <!-- ===== 6. Key terms ===== -->
+    <section id="key-terms">
+      <h2>Key Terms and Measures</h2>
+      <dl class="terms">
+        <dt>Move</dt>
+        <dd>An author’s next title appears with a different publisher than their previous title.</dd>
+
+        <dt>Out / In</dt>
+        <dd>The number of times authors left a publisher (out) or arrived from another firm (in).</dd>
+
+        <dt>Net (in − out)</dt>
+        <dd>The key measure. <strong>Negative = “launchpad”</strong> (more authors left than arrived); <strong>positive = “destination”</strong> (more arrived than left). Because publishers in the middle of a career receive one arrival and one departure, net effectively equals the number of authors whose <em>last</em> publisher was this firm minus those whose <em>first</em> publisher was this firm.</dd>
+
+        <dt>Net share</dt>
+        <dd>Net ÷ total moves, from −1 (pure launchpad) to +1 (pure destination), so firms of different sizes can be compared.</dd>
+
+        <dt>Betweenness centrality</dt>
+        <dd>How often a publisher lies on the shortest paths between other publishers; high values mark “stepping-stone” firms.</dd>
+
+        <dt>Community</dt>
+        <dd>A group of publishers that exchanged authors more with each other than with the rest of the network, found with the Louvain modularity algorithm. The modularity score (Q = 0.32) indicates real but modest community structure; repeated runs produced similar groupings (similarity 0.68–0.85).</dd>
+      </dl>
+    </section>
+
+    <p class="divider">❦</p>
+
+    <!-- ===== 7. Communities ===== -->
+    <section id="communities">
+      <h2>The Communities</h2>
+      <div class="your-words">
+        <span class="your-words-label">✍ Your words</span>
+        Describe each community in your own words. Which publishers are at its core? What do they have in common
+        (type of fiction, audience, religious mission, location, era)? Consider renaming them from
+        “Community 0–4” to descriptive names once you’ve interpreted them.
+      </div>
+    </section>
+
+    <p class="divider">❦</p>
+
+    <!-- ===== 8. What the map shows ===== -->
+    <section id="what-shown">
+      <h2>What the Map Shows (and Doesn’t)</h2>
+      <ul>
+        <li>The network displays the <strong>121 publishers</strong> with 20 or more moves that form the main connected network, and <strong>8,583 of 10,981 moves (78%)</strong>. The remaining moves involve smaller publishers.</li>
+        <li>In the <em>All years</em> view, lines show connections of 3+ authors; in single decades, 2+ authors.</li>
+        <li>Publisher positions are fixed across decades (calculated once with a force-directed layout), so changes over time are easy to compare.</li>
+        <li>Decade numbers in the hover boxes count only moves among the publishers shown; <em>All years</em> uses the full analysis.</li>
+      </ul>
+    </section>
+
+    <nav class="next-page">
+      <a href="index.html">← Back to the network</a>
+      <a href="method.html">Next: Method &amp; Code →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Data: <em>At the Circulating Library</em> (Troy J. Bassett), snapshot v14.0 · Project by Addie Pentzer</p>
+  </footer>
+</body>
+</html>

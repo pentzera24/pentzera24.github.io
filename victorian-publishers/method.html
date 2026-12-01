@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Method &amp; Code · Plot Twist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-title">Plot Twist</h1>
+    <p class="site-subtitle">Mapping Victorian Author Migration Between Publishers, 1837–1901</p>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="method.html" class="active">Method &amp; Code</a>
+    </nav>
+  </header>
+
+  <main class="prose">
+
+    <!-- ===== 1. The research notebook ===== -->
+    <section id="notebook">
+      <h2>The Research Notebook</h2>
+      <p class="dropcap">
+        All of the data cleaning, analysis, and statistical checks behind this site were done in a Jupyter
+        Notebook using Python. The notebook contains the full code, a step-by-step data cleaning log, and the
+        written analysis.
+      </p>
+      <ul>
+        <li><a href="https://github.com/pentzera24/pentzera24.github.io/blob/main/A_Pentzer_Final_Research_Project.ipynb">View the Jupyter Notebook on GitHub</a></li>
+        </ul>
+    </section>
+
+    <p class="divider">❦</p>
+
+    <!-- ===== 2. Data ===== -->
+    <section id="data-files">
+      <h2>Data</h2>
+      <p>
+        <strong>Source:</strong> Troy J. Bassett, <em>At the Circulating Library: A Database of Victorian Fiction,
+        1837–1901</em>, Victorian Research Web, snapshot version 14.0 (August 2, 2026),
+        <a href="https://victorianresearch.org/atcl/snapshots.php">victorianresearch.org/atcl</a>.
+        Licensed CC-BY 4.0.
+      </p>
+      <p><strong>Files used by this website</strong> (exported from the notebook):</p>
+      <ul>
+        <li><a href="data/publishers.json">publishers.json</a>: 121 publishers with positions, communities, and movement measures</li>
+        <li><a href="data/moves_by_decade.json">moves_by_decade.json</a>: 4,404 publisher-to-publisher connections by decade and author gender</li>
+      </ul>
+    </section>
+
+    <p class="divider">❦</p>
+
+    <!-- ===== 3. Tools ===== -->
+    <section id="tools">
+      <h2>Tools</h2>
+      <h3>Analysis (Python)</h3>
+      <ul>
+        <li><strong>pandas</strong>: loading, cleaning, and merging the data</li>
+        <li><strong>networkx</strong>: building the network, centrality measures, Louvain community detection, and layout</li>
+        <li><strong>scipy</strong> and <strong>scikit-learn</strong>: statistical tests and community stability checks</li>
+        <li><strong>matplotlib</strong> and <strong>pyvis</strong>: exploratory visualizations</li>
+      </ul>
+      <h3>Website</h3>
+      <ul>
+        <li><strong>D3.js</strong> (version 7): the interactive network, timeline, and moving author dots</li>
+        <li><strong>HTML and CSS</strong>, written in Visual Studio Code</li>
+        <li><strong>Fonts:</strong> IM Fell English and EB Garamond (Google Fonts)</li>
+        <li><strong>Hosting:</strong> GitHub Pages</li>
+      </ul>
+    </section>
+
+    <p class="divider">❦</p>
+
+    <!-- ===== 4. AI use ===== -->
+    <section id="ai-use">
+      <h2>Use of Generative AI</h2>
+      <p>
+        I used Claude (Anthropic) as a coding assistant and research aid in this project. Specifically, AI was used to:
+        (1) Help identify existing datasets;
+        (2) Provide step-by-step Python code for loading, cleaning, and analyzing the data, which I ran, checked
+        against the data, and adjusted in my own notebook;
+        (3) Aid in writing the HTML, CSS, and JavaScript code for this website, including the interactive network, timeline,
+        and animations;
+        (4) Transferred the factual descriptions of the data and methods on the About page from my own data cleaning log.
+
+        I did not use AI to interpret my results: the historical arguments and interpretations of the network are
+        my own. I verified the code’s outputs by checking individual authors’ publishing histories, confirming
+        row counts and totals at each step, and testing the robustness of the results.
+      </p>
+    </section>
+
+    <p class="divider">❦</p>
+
+    <!-- ===== 5. Example prompts ===== -->
+    <section id="prompts">
+      <h2>Example Prompts</h2>
+      <div class="your-words">
+        <span class="your-words-label">✍ Your words</span>
+        Paste 3–5 examples of prompts you used, with a sentence on what each produced and how you checked or changed it.
+      </div>
+    </section>
+
+    <nav class="next-page">
+      <a href="about.html">← About</a>
+      <a href="index.html">Back to the network →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Data: <em>At the Circulating Library</em> (Troy J. Bassett), snapshot v14.0 · Project by Addie Pentzer</p>
+  </footer>
+</body>
+</html>

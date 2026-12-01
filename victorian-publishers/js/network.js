@@ -42,8 +42,9 @@ Promise.all([
     moves.forEach(m => {
       if (key !== "all" && m.decade !== key) return;
       const id = m.source + "→" + m.target;
-      if (!map.has(id)) map.set(id, { id, source: byId.get(m.source), target: byId.get(m.target), count: 0 });
-      map.get(id).count += m.F + m.M + m.U;
+      if (!map.has(id)) map.set(id, { id, source: byId.get(m.source), target: byId.get(m.target), count: 0, F: 0, M: 0, U: 0 });
+      const l = map.get(id);
+      l.count += m.F + m.M + m.U; l.F += m.F; l.M += m.M; l.U += m.U;
     });
     return [...map.values()].filter(l => l.count >= (key === "all" ? 3 : 2));
   }
@@ -88,7 +89,7 @@ Promise.all([
     .attr("markerUnits", "userSpaceOnUse").attr("orient", "auto")
     .append("path").attr("d", "M0,-4L8,0L0,4").attr("fill", "#6b5a4e");
 
-  const linkG = svg.append("g"), nodeG = svg.append("g"), labelG = svg.append("g");
+  const linkG = svg.append("g"), dotG = svg.append("g"), nodeG = svg.append("g"), labelG = svg.append("g");
   let link = linkG.selectAll("path");
   let label = labelG.selectAll("text");
   let neighbors = new Map();
@@ -111,15 +112,17 @@ Promise.all([
     .on("drag",  (e, d) => { d.fx = e.x; d.fy = e.y; })
     .on("end",   (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
 
-  function linkPath(d) {
+  function curve(d) {
     const sx = d.source.x, sy = d.source.y, tx = d.target.x, ty = d.target.y;
     const mx = (sx + tx) / 2 - (ty - sy) * 0.15;   // bend the line so A→B and B→A don't overlap
     const my = (sy + ty) / 2 + (tx - sx) * 0.15;
     const len = Math.hypot(tx - mx, ty - my) || 1;
     const back = radius(d.target) + 2;              // stop the arrow at the circle's edge
-    const ex = tx - (tx - mx) / len * back;
-    const ey = ty - (ty - my) / len * back;
-    return `M${sx},${sy} Q${mx},${my} ${ex},${ey}`;
+    return { sx, sy, mx, my, ex: tx - (tx - mx) / len * back, ey: ty - (ty - my) / len * back };
+  }
+  function linkPath(d) {
+    const c = curve(d);
+    return `M${c.sx},${c.sy} Q${c.mx},${c.my} ${c.ex},${c.ey}`;
   }
 
   function ticked() {
@@ -136,6 +139,7 @@ Promise.all([
   // ---------- Switch decades ----------
   function update(key) {
     current = key;
+    dots = [];
     const L = linksByPeriod.get(key);
 
     link = linkG.selectAll("path").data(L, d => d.id).join(
@@ -162,13 +166,15 @@ Promise.all([
     const p = PERIODS.find(p => p.key === key);
     d3.select("#decade-caption").html(
       `<strong>${p.label}</strong> · ${publishers.filter(isActive).length} publishers active · ` +
-      `${fmt(movesInPeriod(key))} author moves shown`);
+      `${fmt(movesInPeriod(key))} author moves shown` +
+      (key === "all" ? " · <em>Choose a decade or press Play to watch authors move</em>" : ""));
   }
 
   // ---------- Hover details ----------
   const tip = d3.select("body").append("div").attr("class", "tooltip");
 
   node.on("mouseover", (event, d) => {
+      hovered = d;
       const t = current === "all" ? { in: d.in, out: d.out } : d.traffic[current];
       const net = t.in - t.out;
       const role = net < 0 ? " (launchpad)" : net > 0 ? " (destination)" : "";
@@ -186,10 +192,57 @@ Promise.all([
     })
     .on("mousemove", event => tip.style("left", (event.pageX + 14) + "px").style("top", (event.pageY - 10) + "px"))
     .on("mouseout", () => {
+      hovered = null;
       tip.style("opacity", 0);
       link.classed("faded outgoing incoming", false).attr("marker-end", null);
       node.classed("faded", false);
     });
+
+  // ---------- Moving authors ----------
+  // Dots travel from the publisher an author left to the one they joined.
+  // Dots per second rise with each decade's real number of moves (calm pace).
+  let dots = [], hovered = null, dotId = 0, owed = 0;
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const maxDecadeMoves = d3.max(PERIODS.slice(1), p => movesInPeriod(p.key));
+
+  const pickers = new Map(PERIODS.map(p => {
+    const L = linksByPeriod.get(p.key);
+    let c = 0;
+    return [p.key, { L, cum: L.map(l => c += l.count), total: c }];
+  }));
+
+  function spawn() {
+    const pk = pickers.get(current);
+    if (!pk.total) return;
+    const l = pk.L[Math.min(d3.bisectRight(pk.cum, Math.random() * pk.total), pk.L.length - 1)];
+    const r = Math.random() * l.count;
+    const g = r < l.F ? "F" : r < l.F + l.M ? "M" : "U";
+    dots.push({ id: dotId++, link: l, g, t0: d3.now(), dur: 2600 + Math.random() * 1200 });
+  }
+
+  d3.interval(() => {
+    if (current === "all" || reduceMotion || document.hidden) return;
+    owed += (3 + 9 * movesInPeriod(current) / maxDecadeMoves) / 10;   // 3–12 dots per second
+    while (owed >= 1 && dots.length < 200) { spawn(); owed -= 1; }
+    owed = Math.min(owed, 1);
+  }, 100);
+
+  d3.timer(() => {
+    const now = d3.now();
+    dots = dots.filter(p => now - p.t0 < p.dur);
+    dotG.selectAll("circle").data(dots, p => p.id)
+      .join(enter => enter.append("circle")
+        .attr("class", p => "particle " + p.g)
+        .attr("r", p => p.g === "U" ? 2 : 3.2))
+      .each(function (p) {
+        const t = (now - p.t0) / p.dur, c = curve(p.link), u = 1 - t;
+        const onHovered = !hovered || p.link.source === hovered || p.link.target === hovered;
+        d3.select(this)
+          .attr("cx", u * u * c.sx + 2 * u * t * c.mx + t * t * c.ex)
+          .attr("cy", u * u * c.sy + 2 * u * t * c.my + t * t * c.ey)
+          .attr("opacity", onHovered ? Math.min(1, t * 6, (1 - t) * 6) : 0.08);
+      });
+  });
 
   // ---------- Timeline controls ----------
   const slider = d3.select("#decade-slider")
@@ -232,9 +285,28 @@ Promise.all([
       `<span class="swatch" style="background:${color(c)}"></span>` +
       (c < 5 ? `Community ${c}` : "Smaller communities"));
   });
+
+  // Who the moving dots are (original Victorian-style silhouettes)
+  const SIL = {
+    F: `<svg viewBox="0 0 20 32" class="silhouette"><circle cx="10" cy="5" r="3.2"/><circle cx="12.7" cy="3.1" r="1.7"/>` +
+       `<path d="M8.4 8.3h3.2l.9 6h-5z"/><path d="M7.3 14Q4 22 2.4 31.5h15.2Q16 22 12.7 14z"/></svg>`,
+    M: `<svg viewBox="0 0 20 32" class="silhouette"><rect x="6.9" y="0" width="6.2" height="4.3"/><rect x="5.4" y="4" width="9.2" height="1.2"/>` +
+       `<circle cx="10" cy="7.7" r="2.8"/><path d="M5.6 11h8.8l1.3 11.2H4.3z"/><rect x="6.9" y="22" width="2.5" height="9.5"/><rect x="10.6" y="22" width="2.5" height="9.5"/></svg>`,
+    U: `<svg viewBox="0 0 20 32" class="silhouette unknown"><circle cx="10" cy="9" r="3.8"/><path d="M3 31.5Q3 16.5 10 15.5Q17 16.5 17 31.5z"/></svg>`
+  };
+  const DOT = {
+    F: `<svg viewBox="0 0 10 10" class="dot-key"><circle cx="5" cy="5" r="3.2" class="particle F"/></svg>`,
+    M: `<svg viewBox="0 0 10 10" class="dot-key"><circle cx="5" cy="5" r="3.2" class="particle M"/></svg>`,
+    U: `<svg viewBox="0 0 10 10" class="dot-key"><circle cx="5" cy="5" r="2" class="particle U"/></svg>`
+  };
+  const authors = legend.append("div").attr("class", "legend-authors");
+  [["F", "Women authors"], ["M", "Men authors"], ["U", "Gender unknown"]].forEach(([g, text]) => {
+    authors.append("span").attr("class", "author-key").html(SIL[g] + DOT[g] + text);
+  });
   legend.append("span").attr("class", "legend-note").html(
     "Circle size = author traffic in the selected period · Hover a publisher: solid lines = authors leaving, " +
-    "dashed = authors arriving · Drag to move · Faded circles were not active that decade");
+    "dashed = authors arriving · Drag to move · Faded circles were not active that decade · " +
+    "Moving dots = authors changing publishers (shown for single decades)");
 
 }).catch(err => {
   d3.select("#status").text("Could not load data: " + err);
