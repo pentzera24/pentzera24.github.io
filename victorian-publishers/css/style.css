@@ -228,6 +228,11 @@ h2 { font-family: "IM Fell English", serif; font-weight: 400; }
 .community-overview h3 {
   color: var(--ink);
 }
+.works-cited p {
+  padding-left: 2rem;
+  text-indent: -2rem;
+  margin-bottom: 0.85rem;
+}
 
 .terms dt { font-family: "IM Fell English", serif; font-size: 1.15rem; margin-top: 1rem; }
 .terms dd { margin: 0.2rem 0 0 1.25rem; }
