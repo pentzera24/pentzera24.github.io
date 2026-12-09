@@ -321,6 +321,25 @@ h2 {
   list-style: none;
 }
 
+.assignment-list li {
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0;
+}
+
+.assignment-list li a {
+  color: var(--ink);
+  font-family: "Playfair Display", serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.assignment-list li a:hover {
+  color: #75908d;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .empty-state {
   display: flex;
   align-items: center;
