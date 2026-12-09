@@ -208,6 +208,26 @@ h2 { font-family: "IM Fell English", serif; font-weight: 400; }
   color: var(--c2);
   margin-bottom: 0.25rem;
 }
+.prompt-entry h3 {
+  color: var(--ink);
+  font-style: normal;
+  margin-bottom: 0.35rem;
+}
+.prompt-entry p {
+  margin-top: 0;
+  font-style: normal;
+}
+.community-entry h3 {
+  font-style: normal;
+  margin-bottom: 0.35rem;
+}
+.community-entry p {
+  margin-top: 0;
+  font-style: normal;
+}
+.community-overview h3 {
+  color: var(--ink);
+}
 
 .terms dt { font-family: "IM Fell English", serif; font-size: 1.15rem; margin-top: 1rem; }
 .terms dd { margin: 0.2rem 0 0 1.25rem; }

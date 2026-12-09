@@ -99,8 +99,26 @@
     <section id="prompts">
       <h2>Example Prompts</h2>
       <div class="your-words">
-        <span class="your-words-label">✍ Your words</span>
-        Paste 3–5 examples of prompts you used, with a sentence on what each produced and how you checked or changed it.
+        <div class="prompt-entry">
+          <h3>1. Code refinement (data loading)</h3>
+          <p><strong>Prompt:</strong> "Help! it didn't work!" <em>(sent with a screenshot of a <strong>ParserError: Expected 7 fields in line 1711, saw 8</strong>)</em></p>
+          <p><strong>What it produced:</strong> Claude had me print the broken line and run a check that found 80 rows where titles containing quotation marks (e.g., <em>The "Lady Maud"</em>) used backslashes, which broke the CSV format. It suggested loading the files with <code>escapechar="\\"</code>.</p>
+          <p><strong>How I checked it:</strong> I compared the number of rows pandas loaded with the number of lines in the raw file. Both were 27,869, confirming no titles were lost, and I recorded the fix in my Data Cleaning Log.</p>
+        </div>
+
+        <div class="prompt-entry">
+          <h3>2. Website creation (network visualization)</h3>
+          <p><strong>Prompt:</strong> "there are some dots at the edge that seem to be cut off. it also seems somewhat cramped and hard to read"</p>
+          <p><strong>What it produced:</strong> a revised network.js that kept every publisher inside the frame, showed arrowheads only on hover, spread out the crowded center and lightened the connecting lines.</p>
+          <p><strong>How I checked it:</strong> I previewed the site with Live Server and compared screenshots before and after to confirm no dots were cut off and the labels were readable. I then pushed the changes to GitHub.</p>
+        </div>
+
+        <div class="prompt-entry">
+          <h3>3. Interpreting confusing results</h3>
+          <p><strong>Prompt:</strong> "here is the output of the two things of code you asked me to run. Tell me what exactly to write down and what purpose it serves for later." <em>(sent with screenshots showing publication years running from 1824 to 1907, outside the Victorian period)</em></p>
+          <p><strong>What it produced:</strong> an explanation of the unexpected years. 398 titles fell outside 1837–1901, clustered in 1835–36 and 1902. Claude suggested removing them, because the database only aims to be complete for 1837–1901, and drafted Data Cleaning Log entries explaining each decision. When I asked why the clusters existed, it found library catalogue records showing that <em>The English Catalogue of Books</em>, the database's main source, has volumes covering 1835–1863 and 1901–1905, which likely explains the extra titles.</p>
+          <p><strong>How I checked or changed it:</strong> I counted the titles in each out-of-range year myself, confirmed that removing them plus one title missing a publisher left 27,470 rows, and checked the dataset's readme. I worded the catalogue explanation as "likely" rather than certain, because the database's creator doesn't state it directly.</p>
+        </div>
       </div>
     </section>
 
