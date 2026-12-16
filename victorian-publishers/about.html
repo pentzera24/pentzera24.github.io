@@ -15,6 +15,7 @@
     <nav class="site-nav">
       <a href="index.html">Home</a>
       <a href="about.html" class="active">About</a>
+      <a href="findings.html">Findings</a>
       <a href="method.html">Method &amp; Code</a>
     </nav>
   </header>
@@ -39,6 +40,25 @@
 
     <p class="divider">❦</p>
 
+    <!-- ===== Historical context ===== -->
+    <section id="historical-context">
+      <h2>Historical Context</h2>
+      <p>
+        For most of the Victorian era, publishing was a modest, intimate business in which publishers themselves sought out, read, and assessed manuscripts (Peterson). Much of the system relied on circulating libraries such as Mudie's, which bought expensive three-volume novels in bulk and loaned them to subscribers. Because three-volume novels were priced for libraries rather than individual readers, publishers' profits were closely tied to library orders (Griest).
+      </p>
+      <p>
+        Publishers paid authors in several ways, including commission, half profits, outright purchase of the copyright, short leases, and royalties (Allingham). Under commission, authors kept their copyright but paid for printing and advertising; under half profits, author and publisher shared both gains and losses. Contracts also varied in length: some covered a single book, while others bound an author to a firm for several. Bradbury and Evans were known for relaxed contracts and no exclusive claim on their authors. George Smith of Smith, Elder took the opposite approach, deciding to make Thackeray "his author" and to "build a part of his publishing empire on Thackeray's works" (Shillingsburg). Some contracts were time-limited, like Eliot's six-year copyright agreement for <em>Romola</em>, and authors compared competing offers: Trollope chose Bentley's £250 for the full copyright over Longman's £100 and half profits (Shillingsburg).
+      </p>
+      <p>
+        Later in the century, the partnership between publishers and libraries broke down and competition grew, so publishers tried to "make the most of their investments in authors through their agreements" (Weedon). At the same time, authors gained more leverage through the first literary agents and the Society of Authors, founded in 1884 (Salmon). The three-volume format itself collapsed in 1894, when the major libraries stopped supporting it (Bassett, <em>Rise and Fall</em>). Women, who made up a majority of English novelists before 1840, lost ground as the novel gained prestige, and they received worse contracts than men for novels of similar quality and sales (Tuchman).
+      </p>
+      <p>
+        Much of this scholarship draws on the archives of individual authors or firms. This project instead maps nearly 11,000 author moves as a network to test these claims at scale. If personal, multi-book contracts mattered, moves should cluster around specific firms; if the market opened up after the 1880s, moves should become more frequent and more widely spread.
+      </p>
+    </section>
+
+    <p class="divider">❦</p>
+
     <!-- ===== 2. How to read the network ===== -->
     <section id="how-to-read">
       <h2>How to Read the Network</h2>
@@ -51,6 +71,10 @@
         <li><strong>Use the timeline</strong> to step through the decades, or press <em>Play</em>. Faded circles were not active in that decade.</li>
         <li><strong>Moving dots</strong> show authors changing publishers (● women, ○ men, • unknown). The dots illustrate the <em>proportions</em> of real moves in each decade; each dot is not a specific author.</li>
       </ul>
+      <h3>A Note on the Moving Dots</h3>
+      <p>
+        The animated dots show the gender mix of moves in each decade, but they cannot show individual authors or where women and men went differently, which the bar chart on the Findings page shows instead. They could also mislead viewers, since each dot may look like a specific person when the dots are actually random draws in proportion to the data. D'Ignazio and Klein warn that visualizations can suggest more certainty than the data supports, and the dots risk doing exactly that (D'Ignazio and Klein). However, I decided to keep them: the motion engages viewers and is a humanizing reminder that every move was made by a real author.
+      </p>
     </section>
 
     <p class="divider">❦</p>
@@ -155,37 +179,34 @@
     <!-- ===== 7. Communities ===== -->
     <section id="communities">
       <h2>The Communities</h2>
-      <div class="your-words">
-        <div class="community-entry">
-          <h3 style="color: #3b5ea8;"><span aria-hidden="true">📚</span> Community 0: Mainstream library fiction (mid-Victorian)</h3>
-          <p>These were the big established London firms that supplied Mudie's: Bentley, Hurst and Blackett, Smith, Elder and Tinsley. Almost half their titles were three-volume novels, the highest share of any community, and the median year of 1874 puts them at the peak of the circulating-library system. Men and women wrote in roughly equal numbers. This was the respectable "library novel" market.</p>
-        </div>
+      <p>
+        To find groups of publishers that traded authors mainly with each other, I used the Louvain modularity algorithm. The community structure is real but modest (Q = 0.32), and repeated runs of the algorithm produced similar groupings (similarity scores of 0.68–0.85). The five main communities are described below.
+      </p>
 
-        <div class="community-entry">
-          <h3 style="color: #a8692a;"><span aria-hidden="true">✦</span> Community 1: New firms of the 1890s (after the three-decker)</h3>
-          <p>These were the newcomers of the single-volume era: Methuen, Hutchinson, T. Fisher Unwin and Chatto and Windus. Their median year is 1894, and only 12% of their titles were three-volume novels. Ward and Downey's Edmund Downey was Tinsley's former assistant, which ties this group back to the older system. Bristol is probably here because of Arrowsmith, a Bristol publisher of cheap one-volume fiction. Authors moved around within this group a lot (61% of moves stayed inside it), which fits a crowded, competitive new market.</p>
-        </div>
+      <h3 style="color: #3b5ea8;"><span aria-hidden="true">📚</span> Community 0: Three-Decker Library Fiction</h3>
+      <p>
+        Its core firms (Bentley, Hurst and Blackett, Sampson Low, Chapman and Hall, Tinsley Brothers, and Smith, Elder) form the only community where nearly half the titles (46.2%) were three-volume novels. This suggests it represents the circulating-library market, since the libraries were the main buyers of expensive three-deckers (Griest).
+      </p>
 
-        <div class="community-entry">
-          <h3 style="color: #6a3f8f;"><span aria-hidden="true">🕊️</span> Community 2: Religious and moral family fiction (Protestant, Scottish-linked)</h3>
-          <p>This group included the Religious Tract Society, the S.P.C.K. and Nisbet, along with the Scottish firms Blackie and Nelson and the family publisher Cassell. They published improving, moral stories for family reading, often given as Sunday-school prizes. Women wrote two-thirds of the titles, the highest share of any community, and almost none of the books were three-volume novels. Authors rarely left this world (68% of moves stayed inside, the highest rate). The strong Edinburgh and Glasgow presence reflects Scotland's evangelical publishing trade.</p>
-        </div>
+      <h3 style="color: #a8692a;"><span aria-hidden="true">✦</span> Community 1: New Firms of the 1890s</h3>
+      <p>
+        This group, including Chatto and Windus, Methuen, Hutchinson, and T. Fisher Unwin, has the latest median publication year (1894) and includes several firms founded in the 1880s, such as T. Fisher Unwin (1882) and Methuen (1889) ("T. Fisher Unwin"). It likely represents the newer houses that grew in the more open market after the three-decker system ended, which connects to my first finding about the 1890s.
+      </p>
 
-        <div class="community-entry">
-          <h3 style="color: #5c7f2e;"><span aria-hidden="true">⚡</span> Community 3: Cheap popular and sensational fiction</h3>
-          <p>These were the publishers of cheap editions and railway reading: Routledge and its Railway Library, Ward and Lock, John Maxwell (Mary Elizabeth Braddon's publisher and partner) and Vizetelly, which was prosecuted in 1888–89 for publishing English translations of Zola. Their books were cheap, sensational and aimed at a mass audience. This community had the fewest women authors (34%) and the fewest moves staying inside (38%), so authors passed through it rather than settling there. It may have worked as a side market or a stepping stone.</p>
-        </div>
+      <h3 style="color: #6a3f8f;"><span aria-hidden="true">🕊️</span> Community 2: Religious and Prize-Book Publishers</h3>
+      <p>
+        This group, mostly religious and educational publishers such as R.T.S., S.P.C.K., Partridge, James Nisbet, Nelson, and Blackie, has the highest share of women (67.5%) and is the most closed (67.8% of moves stay inside). It represents the market for religious books and prize books for schools and Sunday schools (O'Hagan).
+      </p>
 
-        <div class="community-entry">
-          <h3 style="color: #b9527c;"><span aria-hidden="true">✝️</span> Community 4: Anglican High Church and Catholic fiction (earliest group)</h3>
-          <p>Joseph Masters and Mozley published for the High Church Oxford Movement, while Burns and Oates and R. Washbourne were Catholic publishers. This was fiction with a denominational purpose, mostly written by women (63%). Its median year of 1871 is the earliest of the five communities. Dublin's presence fits the Catholic side of the group. It's a small community of 50 publishers serving a specific faith audience.</p>
-        </div>
+      <h3 style="color: #5c7f2e;"><span aria-hidden="true">⚡</span> Community 3: Cheap Popular Fiction</h3>
+      <p>
+        This group includes Ward and Lock, Routledge, Vizetelly, and C. H. Clarke, and it has the lowest share of women (33.9%) and is the most open (only 37.6% of moves stay inside). It represents the mass market for cheap fiction and reprints, the kind of books Ward and Lock built its early list on ("Ward, Lock").
+      </p>
 
-        <div class="community-entry community-overview">
-          <h3>What the network suggests overall</h3>
-          <p>Authors tended to stay within worlds defined by market and mission, not by city. The five worlds were the library novel, the new one-volume trade, evangelical family reading, cheap popular fiction and denominational religious fiction. Every community was based in London, so differences in religion and format separate them more clearly than location does.</p>
-        </div>
-      </div>
+      <h3 style="color: #b9527c;"><span aria-hidden="true">✝️</span> Community 4: Catholic and High Church Publishers</h3>
+      <p>
+        This is the smallest and earliest group (median year 1871), with a high share of women (63.3%) and almost no three-deckers (0.5%). It includes Burns and Oates and R. Washbourne, both Roman Catholic publishers (Bassett, "Burns and Oates"), along with Joseph Masters and Mozley, which were associated with the Church of England's High Church wing ("England"; "James Bowling Mozley"; Bassett, "Mozley"). It represents Catholic-leaning religious publishing across both churches.
+      </p>
     </section>
 
     <p class="divider">❦</p>
@@ -207,17 +228,31 @@
     <section id="works-cited">
       <h2>Works Cited</h2>
       <div class="works-cited">
-        <p>Bassett, Troy J. <em>At the Circulating Library: A Database of Victorian Fiction, 1837–1901</em>. Snapshot version 14.0, Victorian Research Web, 2 Aug. 2026, <a href="https://victorianresearch.org/atcl/">victorianresearch.org/atcl/</a>.</p>
+        <p>Allingham, Philip V. "How Did Nineteenth-Century British and American Authors Get Paid?" <em>The Victorian Web</em>, 5 Jan. 2001, victorianweb.org/authors/dickens/pva/pva77.html.</p>
+        <p>Bassett, Troy J. <em>At the Circulating Library: A Database of Victorian Fiction, 1837–1901</em>. Snapshot version 14.0, Victorian Research Web, 2 Aug. 2026, victorianresearch.org/atcl/.</p>
+        <p>---. "Burns and Oates." <em>At the Circulating Library: A Database of Victorian Fiction, 1837–1901</em>, Victorian Research Web, victorianresearch.org/atcl/show_publisher.php?pid=199. Accessed 16 Dec. 2026.</p>
+        <p>---. "Mozley." <em>At the Circulating Library: A Database of Victorian Fiction, 1837–1901</em>, Victorian Research Web, victorianresearch.org/atcl/show_publisher.php?pid=360. Accessed 16 Dec. 2026.</p>
         <p>---. <em>The Rise and Fall of the Victorian Three-Volume Novel</em>. Palgrave Macmillan, 2020.</p>
+        <p>D'Ignazio, Catherine, and Lauren F. Klein. <em>Data Feminism</em>. MIT Press, 2020.</p>
+        <p>"England." <em>Project Canterbury</em>, anglicanhistory.org/england/index.html. Accessed 16 Dec. 2026.</p>
         <p>Griest, Guinevere L. <em>Mudie's Circulating Library and the Victorian Novel</em>. Indiana UP, 1970.</p>
+        <p>"James Bowling Mozley." <em>Wikipedia</em>, Wikimedia Foundation, en.wikipedia.org/wiki/James_Bowling_Mozley. Accessed 16 Dec. 2026.</p>
         <p>Low, Sampson, editor. <em>The English Catalogue of Books</em>. Sampson Low, 1864–1906. 7 vols.</p>
-        <p>"Tinsley Brothers." <em>RA Collection: People and Organisations</em>, Royal Academy of Arts, <a href="https://www.royalacademy.org.uk/art-artists/organisation/tinsley-brothers">www.royalacademy.org.uk/art-artists/organisation/tinsley-brothers</a>. Accessed 8 Dec. 2026.</p>
+        <p>O'Hagan, Lauren. "The Advertising and Marketing of the Edwardian Prize Book: Gender for Sale." <em>English Literature in Transition, 1880–1920</em>, vol. 62, no. 1, 2019, pp. 72–94.</p>
+        <p>Peterson, Linda H. "Working with Publishers." <em>The Cambridge Companion to Victorian Women's Writing</em>, edited by Linda H. Peterson, Cambridge UP, 2015.</p>
+        <p>Salmon, Richard. "Transforming the Art of Fiction: Walter Besant, Professional Service and the Society of Authors." <em>Cahiers victoriens et édouardiens</em>, no. 89, 2019, doi.org/10.4000/cve.5270.</p>
+        <p>Shillingsburg, Peter L. <em>Pegasus in Harness: Victorian Publishing and W. M. Thackeray</em>. UP of Virginia, 1992. <em>The Victorian Web</em>, victorianweb.org/authors/wmt/pegasus/.</p>
+        <p>"T. Fisher Unwin." <em>Wikipedia</em>, Wikimedia Foundation, en.wikipedia.org/wiki/T._Fisher_Unwin. Accessed 16 Dec. 2026.</p>
+        <p>"Tinsley Brothers." <em>RA Collection: People and Organisations</em>, Royal Academy of Arts, www.royalacademy.org.uk/art-artists/organisation/tinsley-brothers. Accessed 8 Dec. 2026.</p>
+        <p>Tuchman, Gaye, with Nina E. Fortin. <em>Edging Women Out: Victorian Novelists, Publishers, and Social Change</em>. Yale UP, 1989.</p>
+        <p>"Ward, Lock." <em>AustLit</em>, www.austlit.edu.au/austlit/page/A68165. Accessed 16 Dec. 2026.</p>
+        <p>Weedon, Alexis. "From Three-Deckers to Film Rights: A Turn in British Publishing Strategies, 1870–1930." <em>Book History</em>, vol. 2, 1999, pp. 188–206.</p>
       </div>
     </section>
 
     <nav class="next-page">
       <a href="index.html">← Back to the network</a>
-      <a href="method.html">Next: Method &amp; Code →</a>
+      <a href="findings.html">Next: Findings →</a>
     </nav>
   </main>
 

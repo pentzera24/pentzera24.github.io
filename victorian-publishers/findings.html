@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Findings · Plot Twist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-title">Plot Twist</h1>
+    <p class="site-subtitle">Mapping Victorian Author Migration Between Publishers, 1837–1901</p>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="findings.html" class="active">Findings</a>
+      <a href="method.html">Method &amp; Code</a>
+    </nav>
+  </header>
+
+  <main class="prose">
+    <h2>Findings: Gender and Destination Publishers</h2>
+    <p class="dropcap">
+      I noticed that women and men moved to noticeably different publishers: only 3 of the 10 top destinations appear on both lists (Bassett, <em>At the Circulating Library</em>). Women made slightly more moves per author (4.53 compared to 4.05), but they also published more titles on average (7.58 vs. 6.70), which may reflect longer careers rather than greater mobility. The difference in destinations is statistically significant but modest in size (Cramér's V = 0.233), so the two groups shared much of the market while also following separate paths. Against a baseline of 55.2% women, women made 84.4% of the 314 moves to R.T.S. but only 27.5% of the 236 moves to Ward and Lock.
+    </p>
+    <p>
+      I think this occurred because six of women's top ten destinations were religious and educational publishers (R.T.S., S.P.C.K., James Nisbet, Partridge, Nelson, and Blackie) known for issuing prize books for schools and Sunday schools (O'Hagan). Because the dataset excludes children's literature, these firms appear here only through their adult fiction. Men's top destinations, on the other hand, were mostly fiction houses such as Chapman and Hall, Chatto and Windus, and Ward and Lock, which began as a publisher of cheap fiction reprints ("Ward, Lock").
+    </p>
+    <p>
+      This supports Tuchman's idea of a gender-divided market, but it also complicates her account: women still made most of the moves in the data, and they seem to have moved toward certain kinds of publishers rather than being edged out of novel publishing altogether (Tuchman). My data shows where authors went, not the size of their payments.
+    </p>
+    <p>
+      Women and men stayed within their publishing communities at about the same rate (59.5% vs. 57.3%), so the difference lies in which publishers they chose, not in how often they left their community. One limit is that the data excludes anonymous authors and those of unknown gender, which most likely undercounts women. Finally, the moving-dot animation on the website shows the gender mix of moves, but the static bar chart shows the difference in destinations much more clearly.
+    </p>
+
+    <figure class="chart-figure">
+      <img src="images/gender_destinations.png" alt="Bar chart comparing the share of women's and men's moves arriving at the top 12 destination publishers, 1837–1901">
+      <figcaption>Where women and men authors moved: share of each group's moves arriving at the top 12 destination publishers, 1837–1901. Source: <em>At the Circulating Library</em> (Bassett), snapshot v14.0; excludes 'Anonymous' and authors of unknown gender.</figcaption>
+    </figure>
+
+    <p class="divider">❦</p>
+
+    <h2>Conclusion</h2>
+    <p>
+      The busiest publishers for Victorian authors were library-fiction houses such as Bentley and Hurst and Blackett, while failing firms such as Tinsley Brothers became launchpads that authors left as the firm declined. These paths show that literary careers were built by moving between publishers that served specific markets, not by staying with a single house.
+    </p>
+    <p>
+      Four findings support this. First, switching rose from 29 to 53 moves per 100 titles, alongside the collapse of the three-volume novel in 1894 (Griest). Second, Tinsley Brothers changed from a destination to a launchpad as the firm failed ("Tinsley Brothers"). Third, women and men went to different publishers, sharing only 3 of their top 10 destinations (Cramér's V = 0.233). Finally, the network splits into five market communities, each with a distinct purpose: library fiction, new 1890s firms, religious and prize books, cheap fiction, and Catholic and High Church publishing.
+    </p>
+    <p>
+      Both predictions from the Historical Context section held at least partly. The first was that personal, multi-book contracts would cluster moves around certain firms. This partly held: communities kept 38–68% of moves inside, but the clustering follows market type more than individual firms, and the network cannot show individual contracts. The second was that a more open market after 1880 would make moves more frequent and more widespread. This held: switching nearly doubled, and a whole community of new 1890s firms appeared, consistent with Weedon's account of a newly competitive market (Weedon).
+    </p>
+    <p>
+      This study has limits. Moves between two books published in the same year cannot be put in order, the database covers some decades better than others, and leaving out anonymous and unknown-gender authors likely undercounts women. The network also cannot show why authors moved or what contract terms they were offered. Future research could compare these paths with actual contracts in publishers' archives, such as the Macmillan records Tuchman used (Tuchman).
+    </p>
+
+    <nav class="next-page">
+      <a href="about.html">← About</a>
+      <a href="method.html">Next: Method &amp; Code →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Data: <em>At the Circulating Library</em> (Troy J. Bassett), snapshot v14.0 · Project by Addie Pentzer</p>
+  </footer>
+</body>
+</html>

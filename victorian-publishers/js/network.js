@@ -1,5 +1,6 @@
 // ---------- Settings ----------
 const COLORS = ["#3b5ea8", "#a8692a", "#6a3f8f", "#5c7f2e", "#b9527c"]; // communities 0–4
+const NAMES = ["Three-Decker Library Fiction", "New Firms of the 1890s", "Religious and Prize-Book Publishers", "Cheap Popular Fiction", "Catholic and High Church Publishers"];
 const OTHER = "#9a8f80";                                                 // smaller communities
 const color = c => COLORS[c] || OTHER;
 
@@ -181,7 +182,7 @@ Promise.all([
       const p = PERIODS.find(p => p.key === current);
       tip.style("opacity", 1).html(
         `<strong>${d.id}</strong><br>` +
-        `${d.location} · ${d.first_year}–${d.last_year} · Community ${d.community}<br>` +
+        `${d.location} · ${d.first_year}–${d.last_year} · ${NAMES[d.community] || "Smaller community"}<br>` +
         `<em>${p.label}:</em> authors left ${t.out} · arrived ${t.in}<br>` +
         `Net: ${net > 0 ? "+" : ""}${net}${role}`);
       link.classed("faded", l => l.source !== d && l.target !== d)
@@ -283,7 +284,7 @@ Promise.all([
   shown.forEach(c => {
     legend.append("span").attr("class", "legend-item").html(
       `<span class="swatch" style="background:${color(c)}"></span>` +
-      (c < 5 ? `Community ${c}` : "Smaller communities"));
+      (c < 5 ? NAMES[c] : "Smaller communities"));
   });
 
   // Who the moving dots are (original Victorian-style silhouettes)

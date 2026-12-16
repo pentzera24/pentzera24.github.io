@@ -248,3 +248,11 @@ h2 { font-family: "IM Fell English", serif; font-weight: 400; }
 }
 .next-page a { color: var(--c2); text-decoration: none; }
 .next-page a:hover { text-decoration: underline; }
+
+/* ---------- Works Cited (MLA hanging indent) ---------- */
+.works-cited p { padding-left: 2em; text-indent: -2em; margin: 0 0 0.6rem; }
+
+/* ---------- Figures ---------- */
+.chart-figure { margin: 1.5rem 0; }
+.chart-figure img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); background: #fbf6ea; }
+.chart-figure figcaption { font-size: 0.9rem; font-style: italic; color: var(--ink-soft); margin-top: 0.4rem; }
