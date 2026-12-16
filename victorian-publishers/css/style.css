@@ -256,3 +256,4 @@ h2 { font-family: "IM Fell English", serif; font-weight: 400; }
 .chart-figure { margin: 1.5rem 0; }
 .chart-figure img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); background: #fbf6ea; }
 .chart-figure figcaption { font-size: 0.9rem; font-style: italic; color: var(--ink-soft); margin-top: 0.4rem; }
+.prose p a { color: var(--c2); }
